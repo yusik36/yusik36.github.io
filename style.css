@@ -114,3 +114,8 @@ footer svg { width: 18px; height: 18px; }
 .banner .affil { font-size: 1.02rem; }
 /* equal-size figure pairs */
 .pair.fixed .clip img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+
+/* 나란히 놓인 사진·영상 비율 통일 (16:10) */
+.pair .clip video, .pair .clip img { aspect-ratio: 16 / 10; object-fit: cover; }
+.pair .clip.light img { object-fit: contain; background: #fff; }
+.pair.fixed .clip img { aspect-ratio: 16 / 10; }

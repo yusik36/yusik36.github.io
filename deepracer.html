@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS DeepRacer 강화학습 자율주행 | 전유식</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <nav><a href="index.html">Projects</a><a href="https://yusik36.github.io/research-notes/">연구노트</a><a href="mailto:dbtlr10@o.cnu.ac.kr">Contact</a></nav>
+</div></header>
+
+<main class="post">
+  <div class="date">2026.07</div>
+  <h1>AWS DeepRacer 강화학습 자율주행</h1>
+
+  <video class="hero" src="media/dsc_run.mp4" poster="media/dsc_run.jpg" autoplay muted loop playsinline></video>
+
+  <p>2026 DSC 공유대학 자율주행차 장애물 회피 기술 교육에서 1/18 크기 자율주행차를 강화학습으로 학습시켜, 장애물이 놓인 트랙을 완주하는 과제를 진행했습니다. 주행 경로를 먼저 정하고, 그 경로를 따르도록 보상함수를 바꿔 가며 학습시켰습니다. 실차로 트랙을 완주했고 최우수상을 받았습니다.</p>
+
+  <hr>
+  <h2>주행 경로</h2>
+  <p>트랙 웨이포인트로 곡률을 줄이는 주행 경로를 만들고, 장애물이 있는 구간에서는 장애물과 거리를 두는 경로로 바꿨습니다.</p>
+  <div class="pair fixed">
+    <div class="clip light"><div class="cap">최적 주행 경로</div><img src="media/dsc_racing_line.png" alt="최적 주행 경로"></div>
+    <div class="clip light"><div class="cap">장애물을 반영한 경로</div><img src="media/dsc_obstacle_track.png" alt="장애물 반영 경로"></div>
+  </div>
+
+  <hr>
+  <h2>보상함수와 학습</h2>
+  <p>보상함수는 경로 추종, 속도, 랩타임 순서로 목표를 옮겨 가며 고쳤습니다. 시뮬레이션에서 학습한 모델을 실차에 올려 트랙 완주를 확인했습니다.</p>
+  <div class="pair fixed">
+    <div class="clip light"><div class="cap">1단계 보상함수 학습</div><img src="media/dsc_reward_step1.png" alt="1단계 보상함수 학습 그래프"></div>
+    <div class="clip light"><div class="cap">최종 보상함수 학습</div><img src="media/dsc_reward_final.png" alt="최종 보상함수 학습 그래프"></div>
+  </div>
+  <div class="pair">
+    <div class="clip"><div class="cap">시뮬레이션 학습</div><video src="media/dsc_sim_train.mp4" poster="media/dsc_sim_train.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">실차 완주</div><video src="media/dsc_run.mp4" poster="media/dsc_run.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+
+  <div class="clip"><div class="cap">최우수상</div><img src="media/dsc_award_photo.jpg" alt="DeepRacer 최우수상"></div>
+
+  <hr>
+  <h2>그 뒤로 이어진 공부</h2>
+  <p>보상을 고쳐서 결과는 얻었지만, 그 보상이 왜 효과가 있었는지는 설명하지 못했습니다. 그래서 강화학습을 이론부터 다시 공부하고 있고, 연습으로 역진자를 같은 비용함수로 LQR과 Q-learning으로 각각 풀어 비교해 보았습니다.</p>
+  <div class="clip light"><div class="cap">역진자: LQR과 Q-learning 비교</div><img src="media/pendulum_lqr_qlearning.png" alt="역진자 LQR과 Q-learning 비교"></div>
+
+  <hr>
+  <h2>Skills Improved</h2>
+  <ul>
+    <li>강화학습 보상함수 설계</li>
+    <li>주행 경로 생성과 장애물 반영</li>
+    <li>시뮬레이션 학습 모델의 실차 배포</li>
+  </ul>
+
+  <p class="notes">관련 연구노트:
+    <a href="https://yusik36.github.io/research-notes/20_Projects/DSC-Autonomous-Driving/DSC-Autonomous-Driving">DSC Autonomous Driving</a> ·
+    <a href="https://yusik36.github.io/research-notes/30_Knowledge/Reward-Shaping">Reward Shaping</a> ·
+    <a href="https://yusik36.github.io/research-notes/30_Knowledge/LQR%EA%B3%BC-Q-learning">LQR과 Q-learning</a></p>
+</main>
+
+<nav class="postnav"><a href="ugv.html">‹ UGV 제어기의 MILS · HILS · 실차 검증</a><a href="index.html">All Projects ›</a></nav>
+<footer>© 2026 전유식</footer>
+</body>
+</html>

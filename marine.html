@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해양 무인체 모델링과 제어 | 전유식</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <nav><a href="index.html">Projects</a><a href="https://yusik36.github.io/research-notes/">연구노트</a><a href="mailto:dbtlr10@o.cnu.ac.kr">Contact</a></nav>
+</div></header>
+
+<main class="post">
+  <div class="date">2026.03 ~ 진행 중</div>
+  <h1>해양 무인체 모델링과 제어</h1>
+
+  <video class="hero" src="media/auv_sim_env.mp4" poster="media/auv_sim_env.jpg" autoplay muted loop playsinline></video>
+
+  <p>수상 무인체인 Otter USV를 수평면 3자유도로 다루며 유도와 제어를 공부했고, 이어서 6자유도 AUV로 넘어가 강의에서 다룬 모델을 수중 시뮬레이터에 올렸습니다. 지금은 시뮬레이터와 Simulink 제어기를 연결해 둔 상태이고, 다음으로 이 환경에서 AUV 제어기를 직접 설계해 보려 합니다.</p>
+
+  <hr>
+  <h2>Otter USV 유도와 제어</h2>
+  <p>Otter USV 모델을 Simulink에서 다루며 웨이포인트 유도와 속도·위치 제어를 구현했습니다. 유도 법칙은 atan2, LOS, ILOS 순서로 바꿔 가며 조류가 있을 때 경로 추종이 어떻게 달라지는지 비교했고, 속도 제어기는 추진기 포화를 고려해 anti-windup을 넣어 설계했습니다. 마지막에는 같은 제어기를 Pixhawk에 올려 HILS로 확인했습니다.</p>
+  <div class="pair">
+    <div class="clip"><div class="cap">조류 없음</div><video src="media/mils_current_off.mp4" poster="media/mils_current_off.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">조류 있음</div><video src="media/mils_current_on.mp4" poster="media/mils_current_on.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+  <div class="clip"><div class="cap">위치 제어</div><video src="media/mils_position.mp4" poster="media/mils_position.jpg" autoplay muted loop playsinline></video></div>
+
+  <hr>
+  <h2>6자유도 AUV 동역학</h2>
+  <p>대학원 제어공학특론을 청강하며 강체 운동방정식, 부가질량, 유체력과 복원력을 6자유도로 정리하고, 트림과 선형화까지 공부했습니다. 수평면 모델에서는 생략했던 자유도 사이의 커플링을 다루는 것이 이 단계의 중심이었습니다.</p>
+
+  <hr>
+  <h2>REMUS 100 시뮬레이터 구성</h2>
+  <p>강의에서 다룬 REMUS 100 모델(Fossen MSS)을 Python으로 옮겨 HoloOcean에 올리고, Simulink 제어기와 ROS 2로 한 스텝씩 주고받도록 연결했습니다. 같은 입력을 주었을 때 강의 모델과 시뮬레이터의 결과가 일치하는 것을 확인한 뒤, 같은 환경에 Delphin2 모델도 옮겨 자세 제어가 돌아가는 것까지 확인했습니다.</p>
+  <div class="clip"><div class="cap">HoloOcean 위의 REMUS 100</div><img src="media/thumb_auv.jpg" alt="HoloOcean 위의 REMUS 100"></div>
+  <div class="clip light"><div class="cap">강의 모델과 HoloOcean 결과 비교</div><img src="media/auv_lecture_vs_holoocean.png" alt="강의 모델과 HoloOcean 결과 비교"></div>
+  <div class="clip"><div class="cap">Delphin2 자세 제어</div><video src="media/auv_delphin_attitude.mp4" poster="media/auv_delphin_attitude.jpg" autoplay muted loop playsinline></video></div>
+
+  <hr>
+  <h2>Acknowledgements</h2>
+  <p>Otter USV의 유도와 제어는 캡스톤 디자인 수업과 무인이동체 항법연구실의 자료로 공부했고, AUV 동역학은 대학원 제어공학특론을 청강하며 배웠습니다.</p>
+
+  <hr>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>강의 내용을 따라 AUV 제어기를 직접 설계하기</li>
+    <li>IMU, DVL 같은 센서와 상태추정을 넣어 참값 대신 추정값으로 제어하기</li>
+    <li>같은 제어 문제를 기존 제어기와 강화학습으로 각각 풀어 비교하기</li>
+  </ul>
+
+  <h2>Skills Improved</h2>
+  <ul>
+    <li>해양 운동체 3자유도 · 6자유도 모델링</li>
+    <li>LOS · ILOS 웨이포인트 유도</li>
+    <li>포화를 고려한 PI 제어기 설계와 anti-windup</li>
+    <li>Pixhawk 기반 HILS 구성</li>
+    <li>Python · ROS 2를 이용한 시뮬레이터 연동</li>
+  </ul>
+
+  <p class="notes">관련 연구노트:
+    <a href="https://yusik36.github.io/research-notes/20_Projects/AUV-Control-Sim/AUV-Control-Simulation">AUV Control Simulation</a> ·
+    <a href="https://yusik36.github.io/research-notes/30_Knowledge/6-DOF-Marine-Craft-Model">6-DOF Marine Craft Model</a> ·
+    <a href="https://yusik36.github.io/research-notes/30_Knowledge/LOS-Guidance">LOS Guidance</a> ·
+    <a href="https://yusik36.github.io/research-notes/30_Knowledge/Anti-windup">Anti-windup</a></p>
+</main>
+
+<nav class="postnav"><a href="index.html">‹ All Projects</a><a href="ugv.html">UGV 제어기의 MILS · HILS · 실차 검증 ›</a></nav>
+<footer>© 2026 전유식</footer>
+</body>
+</html>

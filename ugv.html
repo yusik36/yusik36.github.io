@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGV 제어기의 MILS · HILS · 실차 검증 | 전유식</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+  <nav><a href="index.html">Projects</a><a href="https://yusik36.github.io/research-notes/">연구노트</a><a href="mailto:dbtlr10@o.cnu.ac.kr">Contact</a></nav>
+</div></header>
+
+<main class="post">
+  <div class="date">2026</div>
+  <h1>UGV 제어기의 MILS · HILS · 실차 검증</h1>
+
+  <video class="hero" src="media/real_avoid_cam.mp4" poster="media/real_avoid_cam.jpg" autoplay muted loop playsinline></video>
+
+  <p>무인이동체 항법연구실의 교육 자료로 MILS, HILS, PX4–ROS 2 연동을 익힌 뒤, 그 흐름을 실제 UGV로 옮겨 본 프로젝트입니다. 차체 조립부터 센서 연결까지 직접 구성했고, 제어기는 랩실의 Simulink 파일을 가져와 통합한 뒤 운용까지 진행했습니다. 웨이포인트 추종과 장애물 회피는 실차로 확인했고, Loitering 임무는 HILS까지 진행했습니다.</p>
+
+  <hr>
+  <h2>시스템 구성</h2>
+  <ul>
+    <li><b>제어기:</b> Pixhawk 6X에 Simulink 제어기를 올려 구동</li>
+    <li><b>상위 컴퓨터:</b> NUC (Ubuntu 22.04, ROS 2 Humble), Pixhawk와는 uXRCE-DDS로 연결</li>
+    <li><b>센서:</b> Livox MID360 LiDAR, GPS</li>
+    <li><b>운용:</b> 텔레메트리와 RC 조종기, QGroundControl로 미션 관리</li>
+  </ul>
+  <div class="pair">
+    <div class="clip"><div class="cap">UGV 구동 테스트</div><video src="media/ugv_build_rc.mp4" poster="media/ugv_build_rc.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">UGV 하드웨어</div><img src="media/thumb_ugv.jpg" alt="UGV 하드웨어"></div>
+  </div>
+  <div class="pair">
+    <div class="clip"><div class="cap">Simulink ↔ ROS 2 통신</div><video src="media/ros2_simulink.mp4" poster="media/ros2_simulink.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">LiDAR 점군 (RViz)</div><video src="media/lidar_rviz.mp4" poster="media/lidar_rviz.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+
+  <hr>
+  <h2>HILS</h2>
+  <p>Pixhawk에서 제어기를 돌리고 차량 동역학은 노트북에서 계산하는 HILS를 구성했습니다. 이 구성으로 웨이포인트 추종과, 웨이포인트를 따라가다 지정한 지점을 선회하는 Loitering 임무를 확인했습니다.</p>
+  <div class="pair">
+    <div class="clip"><div class="cap">HILS 배포</div><video src="media/hils_deploy.mp4" poster="media/hils_deploy.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">Loitering HILS</div><video src="media/hils_loitering.mp4" poster="media/hils_loitering.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+
+  <hr>
+  <h2>실차 웨이포인트 추종</h2>
+  <p>QGroundControl에서 웨이포인트 미션을 올리고, 실차가 웨이포인트를 차례로 따라 주행하는 것을 확인했습니다.</p>
+  <div class="pair">
+    <div class="clip"><div class="cap">실차 주행</div><video src="media/real_waypoint_cam.mp4" poster="media/real_waypoint_cam.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">QGroundControl</div><video src="media/real_waypoint_qgc.mp4" poster="media/real_waypoint_qgc.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+
+  <hr>
+  <h2>실차 장애물 회피</h2>
+  <p>웨이포인트를 따라가다 LiDAR 점군에서 장애물이 감지되면 회피 모드로 바꿔 경로를 벗어났다가, 지나간 뒤 다시 웨이포인트로 돌아오도록 했습니다. 실차에서 회피 후 복귀까지 확인했습니다.</p>
+  <div class="pair">
+    <div class="clip"><div class="cap">실차 회피</div><video src="media/real_avoid_cam.mp4" poster="media/real_avoid_cam.jpg" autoplay muted loop playsinline></video></div>
+    <div class="clip"><div class="cap">QGroundControl</div><video src="media/real_avoid_qgc.mp4" poster="media/real_avoid_qgc.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+
+  <hr>
+  <h2>Next Steps</h2>
+  <ul>
+    <li>Loitering 임무 실차 실험</li>
+    <li>도킹 임무를 위한 카메라 장착과 연동</li>
+  </ul>
+
+  <h2>Skills Improved</h2>
+  <ul>
+    <li>Pixhawk · PX4 제어기 배포와 HILS 구성</li>
+    <li>uXRCE-DDS를 이용한 PX4–ROS 2 연동</li>
+    <li>LiDAR 점군 기반 장애물 감지</li>
+    <li>차량 하드웨어 조립과 배선</li>
+    <li>QGroundControl 미션 운용</li>
+  </ul>
+
+  <p class="notes">관련 연구노트:
+    <a href="https://yusik36.github.io/research-notes/20_Projects/ANSL-Undergrad-Research/ANSL-Undergraduate-Research">ANSL Undergraduate Research</a></p>
+</main>
+
+<nav class="postnav"><a href="marine.html">‹ 해양 무인체 모델링과 제어</a><a href="deepracer.html">AWS DeepRacer 강화학습 ›</a></nav>
+<footer>© 2026 전유식</footer>
+</body>
+</html>
